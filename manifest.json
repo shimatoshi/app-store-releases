@@ -362,6 +362,13 @@
       "sourceRepository": "shimatoshi/pokechampions-calc",
       "versions": [
         {
+          "versionName": "1.0.0+c26a4e86f4b6",
+          "date": "2026-11-30T02:15:03Z",
+          "sourceCommit": "c26a4e86f4b64df32c14cc767e9932edfa7e3c87",
+          "changelog": "Refocus app on team building: auto threat list from pokedb, roles, new UI",
+          "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2Bc26a4e86f4b6"
+        },
+        {
           "versionName": "1.0.0+fe1d9fd3fd21",
           "date": "2026-10-20T06:36:15Z",
           "sourceCommit": "fe1d9fd3fd21ef0c8ec73d182b8a5e68ffb31515",
@@ -453,8 +460,8 @@
           "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2B3a46a0af6753"
         }
       ],
-      "latestVersion": "1.0.0+fe1d9fd3fd21",
-      "updatedAt": "2026-10-20T06:36:15Z"
+      "latestVersion": "1.0.0+c26a4e86f4b6",
+      "updatedAt": "2026-11-30T02:15:03Z"
     },
     {
       "id": "url-board",
