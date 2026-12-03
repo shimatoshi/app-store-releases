@@ -70,7 +70,9 @@ def badging(apk):
     m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", out)
     if not m:
         raise RuntimeError(f"badging parse failed for {apk}: {out[:200]}")
-    return m.group(1), int(m.group(2)), m.group(3)
+    native = re.search(r"native-code:\s*'([^']+)'", out)
+    architectures = native.group(1).split() if native else []
+    return m.group(1), int(m.group(2)), m.group(3), architectures
 
 
 def sha256_of(path):
@@ -83,7 +85,7 @@ def sha256_of(path):
 
 def cmd_apk(args):
     manifest = load_manifest()
-    package_name, version_code, version_name = badging(args.apk_path)
+    package_name, version_code, version_name, architectures = badging(args.apk_path)
     size = os.path.getsize(args.apk_path)
     digest = sha256_of(args.apk_path)
     basename = f"{args.id}.apk"
@@ -100,6 +102,19 @@ def cmd_apk(args):
         "changelog": args.changelog or "",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
+    if architectures:
+        version_entry["architectures"] = architectures
+    artifacts = []
+    for spec in args.artifact:
+        abi, path = spec.split("=", 1)
+        artifacts.append({
+            "abi": abi,
+            "apkUrl": apk_url.rsplit("/", 1)[0] + "/" + os.path.basename(path),
+            "size": os.path.getsize(path),
+            "sha256": sha256_of(path),
+        })
+    if artifacts:
+        version_entry["artifacts"] = artifacts
 
     entry = next((a for a in manifest["apps"] if a["id"] == args.id), None)
     if entry is None:
@@ -147,6 +162,8 @@ def main():
     p_apk.add_argument("id")
     p_apk.add_argument("apk_path")
     p_apk.add_argument("--changelog", default="")
+    p_apk.add_argument("--artifact", action="append", default=[], metavar="ABI=APK",
+                       help="同じversionCodeのABI別APK。複数指定可")
     p_apk.set_defaults(func=cmd_apk)
 
     p_pwa = sub.add_parser("pwa")
