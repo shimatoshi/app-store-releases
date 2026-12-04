@@ -362,6 +362,13 @@
       "sourceRepository": "shimatoshi/pokechampions-calc",
       "versions": [
         {
+          "versionName": "1.0.0+87c8922d0605",
+          "date": "2026-12-04T02:17:00Z",
+          "sourceCommit": "87c8922d060576c0adf8cf345dec06262db27b9c",
+          "changelog": "Update meta_top.json from pokedb",
+          "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2B87c8922d0605"
+        },
+        {
           "versionName": "1.0.0+24a3913ab292",
           "date": "2026-12-02T23:00:31Z",
           "sourceCommit": "24a3913ab2923207d618a3050316e1671759f917",
@@ -474,8 +481,8 @@
           "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2B3a46a0af6753"
         }
       ],
-      "latestVersion": "1.0.0+24a3913ab292",
-      "updatedAt": "2026-12-02T23:00:31Z"
+      "latestVersion": "1.0.0+87c8922d0605",
+      "updatedAt": "2026-12-04T02:17:00Z"
     },
     {
       "id": "url-board",
