@@ -362,6 +362,13 @@
       "sourceRepository": "shimatoshi/pokechampions-calc",
       "versions": [
         {
+          "versionName": "1.0.0+2ddaf19ed601",
+          "date": "2026-12-10T01:55:12Z",
+          "sourceCommit": "2ddaf19ed601601d63d794f24c43058ed46b8302",
+          "changelog": "UI pass: sticky editor actions, split nature rows, collapsible member cards",
+          "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2B2ddaf19ed601"
+        },
+        {
           "versionName": "1.0.0+454d72756693",
           "date": "2026-12-09T13:10:28Z",
           "sourceCommit": "454d72756693ec7913586225336438da3240a7c8",
@@ -516,8 +523,8 @@
           "releaseUrl": "https://github.com/shimatoshi/pokechampions-calc/releases/tag/v1.0.0%2B3a46a0af6753"
         }
       ],
-      "latestVersion": "1.0.0+454d72756693",
-      "updatedAt": "2026-12-09T13:10:28Z"
+      "latestVersion": "1.0.0+2ddaf19ed601",
+      "updatedAt": "2026-12-10T01:55:12Z"
     },
     {
       "id": "url-board",
